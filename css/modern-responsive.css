@@ -1,0 +1,465 @@
+/* ==========================================================================
+   MODERN CORPORATE UI — 3/3 : RESPONSIVE
+   Pengganti konseptual: responsive.css
+   --------------------------------------------------------------------------
+   Breakpoint mengikuti tema asli (1500 / 1199 / 991 / 767 / 575) agar
+   perilaku layout tetap konsisten.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Desktop besar — samakan lebar konten header & section
+   -------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+
+    .custom-container-two {
+        max-width: 1280px;
+    }
+
+    .custom-container {
+        max-width: 1320px;
+    }
+}
+
+@media (max-width: 1500px) {
+    .slider-bg-three {
+        min-height: 720px !important;
+        padding: 210px 0 130px !important;
+    }
+
+    .slider-content-three p {
+        max-width: 760px;
+    }
+
+    .project-thumb img {
+        height: 300px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Laptop kecil
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+    :root {
+        --m-section-y: 80px;
+    }
+
+    .header-style-three .navbar-wrap ul li a,
+    .sticky-menu .navbar-wrap ul li a {
+        font-size: 11.5px !important;
+        padding: 22px 10px !important;
+    }
+
+    .header-style-three .navbar-wrap > ul > li > a::after {
+        left: 10px;
+        right: 10px;
+        bottom: 13px;
+    }
+
+    .navbar-wrap > ul > li {
+        margin-right: 0 !important;
+    }
+
+    .logo img {
+        max-height: 40px;
+    }
+
+    .slider-bg-three {
+        min-height: 640px !important;
+        padding: 200px 0 120px !important;
+    }
+
+    .slider-content-three p {
+        font-size: clamp(24px, 3.6vw, 38px) !important;
+    }
+
+    .slider-active-three .slick-dots {
+        right: 32px !important;
+    }
+
+    .project-thumb img {
+        height: 280px !important;
+    }
+
+    .testimonial-item {
+        padding: 30px 28px 26px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet — navigasi berubah ke mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    :root {
+        --m-section-y: 72px;
+    }
+
+    /* Penting: tampilkan kembali tombol menu mobile */
+    .menu-area .mobile-nav-toggler {
+        display: inline-flex !important;
+    }
+
+    .header-style-three .menu-area {
+        padding: 12px 0 !important;
+    }
+
+    .header-style-three .menu-nav {
+        padding: 10px 16px !important;
+        border-radius: var(--m-radius-sm) !important;
+    }
+
+    .menu-nav .logo a img {
+        max-height: 38px !important;
+    }
+
+    .header-action {
+        margin-right: 12px !important;
+        margin-left: auto !important;
+    }
+
+    .header-action > ul li {
+        margin-left: 6px !important;
+    }
+
+    .header-action .header-search a,
+    .header-lang .dropdown-toggle,
+    .offcanvas-menu .menu-tigger {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .header-top-wrap-two {
+        padding: 7px 0 !important;
+    }
+
+    .header-top-left span {
+        font-size: 11.5px !important;
+    }
+
+    /* Hero */
+    .slider-bg-three {
+        min-height: 600px !important;
+        padding: 170px 0 110px !important;
+    }
+
+    .slider-content-three {
+        max-width: 640px;
+    }
+
+    .slider-content-three p {
+        margin-bottom: 30px !important;
+        font-size: clamp(24px, 4.6vw, 34px) !important;
+    }
+
+    .slider-bg-three::after {
+        height: 110px;
+    }
+
+    .slider-active-three .slick-dots {
+        right: 24px !important;
+    }
+
+    /* Gallery */
+    .project-area {
+        padding: var(--m-section-y) 0 !important;
+    }
+
+    .project-thumb img {
+        height: 300px !important;
+    }
+
+    /* Agenda */
+    .agenda-table {
+        min-width: 720px;
+    }
+
+    .video-container {
+        margin-top: 4px;
+    }
+
+    .video-container video {
+        max-height: 420px;
+        object-fit: cover;
+    }
+
+    /* Footer */
+    .footer-area .map-responsive iframe {
+        height: 280px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile besar
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    :root {
+        --m-section-y: 60px;
+    }
+
+    body {
+        font-size: 15.5px;
+    }
+
+    /* Header */
+    .header-top-social .list-wrap {
+        justify-content: center !important;
+        gap: 6px !important;
+    }
+
+    .header-top-wrap-two .row > [class*="col-"] {
+        width: 100%;
+    }
+
+    .header-top-wrap-two .row > .col-md-8 {
+        order: 2;
+        margin-top: 4px;
+    }
+
+    .header-top-wrap-two .row > .col-md-4 {
+        order: 1;
+    }
+
+    .header-top-left span {
+        text-align: center;
+        font-size: 11px !important;
+    }
+
+    .header-style-three .menu-nav {
+        padding: 8px 12px !important;
+    }
+
+    .header-action {
+        margin-right: 8px !important;
+    }
+
+    .header-action .header-search a {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .menu-area .mobile-nav-toggler {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 16px !important;
+    }
+
+    /* Hero */
+    .slider-bg-three {
+        min-height: 540px !important;
+        padding: 162px 0 96px !important;
+    }
+
+    .slider-bg-three::after {
+        height: 90px;
+    }
+
+    .slider-content-three .title {
+        margin-bottom: 16px !important;
+        font-size: 11px !important;
+        letter-spacing: 0.2em !important;
+    }
+
+    .slider-content-three p {
+        margin-bottom: 26px !important;
+        font-size: clamp(22px, 5.8vw, 28px) !important;
+        line-height: 1.3 !important;
+    }
+
+    .slider-content-three .btn {
+        padding: 16px 26px !important;
+        font-size: 12px !important;
+    }
+
+    /* Dots pindah ke bawah tengah, horizontal */
+    .slider-active-three .slick-dots {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        right: auto !important;
+        left: 50% !important;
+        top: auto !important;
+        bottom: 110px !important;
+        transform: translateX(-50%) !important;
+        gap: 8px !important;
+    }
+
+    .slider-active-three .slick-dots li button {
+        width: 22px !important;
+        height: 5px !important;
+    }
+
+    .slider-active-three .slick-dots li.slick-active button {
+        width: 38px !important;
+        height: 5px !important;
+    }
+
+    /* Section title */
+    .section-title .sub-title {
+        padding: 9px 16px;
+        font-size: 11px !important;
+        letter-spacing: 0.15em !important;
+    }
+
+    /* Gallery */
+    .project-thumb img {
+        height: 300px !important;
+    }
+
+    .project-content {
+        padding: 18px 20px 22px !important;
+    }
+
+    .project-content .title {
+        min-height: 0;
+        font-size: 15px !important;
+    }
+
+    /* Agenda */
+    #agendaTable {
+        padding: 14px !important;
+        border-radius: var(--m-radius) !important;
+    }
+
+    .agenda-table {
+        min-width: 680px;
+    }
+
+    .agenda-table > thead > tr > th,
+    .agenda-table > tbody > tr > td,
+    .agenda-table > tbody > tr > th {
+        padding: 11px 10px !important;
+        font-size: 13px;
+    }
+
+    .video-container video {
+        max-height: 380px;
+    }
+
+    /* Testimonial */
+    .testimonial-item {
+        padding: 26px 22px 24px !important;
+    }
+
+    .testimonial-content {
+        font-size: 15.5px !important;
+    }
+
+    .testimonial-item .testimonial-avatar .avatar-thumb {
+        flex-basis: 56px !important;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px !important;
+        max-width: 56px !important;
+    }
+
+    .testimonial-item .avatar-content .title {
+        font-size: 15.5px !important;
+    }
+
+    .testimonial-item .avatar-content span {
+        font-size: 12px !important;
+    }
+
+    /* Berita */
+    .news-card-title {
+        min-height: 0;
+        font-size: 16px;
+    }
+
+    .news-card-body {
+        padding: 20px 20px 22px;
+    }
+
+    /* Footer */
+    .footer-top {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .footer-area .map-responsive iframe {
+        height: 240px;
+    }
+
+    .footer-bottom p {
+        font-size: 11.5px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 10px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile kecil
+   -------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+    :root {
+        --m-section-y: 52px;
+    }
+
+    .header-top-social .list-wrap li a {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 11px !important;
+    }
+
+    .slider-bg-three {
+        min-height: 520px !important;
+        padding: 152px 0 90px !important;
+    }
+
+    .slider-content-three p {
+        font-size: 21px !important;
+    }
+
+    .slider-active-three .slick-dots {
+        display: flex !important;
+        bottom: 96px !important;
+    }
+
+    .project-thumb img {
+        height: 280px !important;
+    }
+
+    .news-card-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .testimonial-item .testimonial-avatar {
+        flex-direction: row !important;
+        text-align: left !important;
+    }
+
+    .testimonial-item .avatar-content {
+        text-align: left !important;
+    }
+
+    .footer-bottom .container .row > [class*="col-"] {
+        width: 100%;
+    }
+
+    .footer-bottom ul.list-unstyled {
+        justify-content: center !important;
+    }
+
+    .scroll-top {
+        right: 16px !important;
+        width: 44px !important;
+        height: 44px !important;
+        line-height: 44px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Layar sangat lebar — jaga proporsi hero
+   -------------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+    .slider-bg-three {
+        min-height: 820px !important;
+        padding-top: 240px !important;
+    }
+
+    .slider-content-three p {
+        max-width: 940px;
+    }
+}

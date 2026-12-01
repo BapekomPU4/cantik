@@ -1,0 +1,331 @@
+/* ==========================================================================
+   MODERN CORPORATE UI — 4/4 : HEADER FULL WIDTH (NON-FLOATING)
+   --------------------------------------------------------------------------
+   File ini dimuat PALING AKHIR, setelah modern-style.css dan
+   modern-responsive.css, sehingga menang di cascade.
+
+   Tujuan:
+   - Header menjadi satu bar penuh (full-bleed) dari tepi kiri ke tepi kanan.
+   - Tidak ada kartu putih membulat, celah, atau bayangan "melayang".
+   - Top strip navy + menu bar putih + garis aksen gold di bawahnya.
+   - Tetap memakai palet brand: navy #374774 & gold #EAB630.
+   - Struktur HTML, menu, search, bahasa, offcanvas, dan sticky TIDAK diubah.
+   ========================================================================== */
+
+:root {
+    --m-header-gutter: clamp(16px, 4vw, 64px);
+    --m-header-height: 66px;
+}
+
+/* --------------------------------------------------------------------------
+   1. TOP STRIP — full width, rata dengan menu di bawahnya
+   -------------------------------------------------------------------------- */
+.header-style-three .header-top-wrap-two {
+    background: linear-gradient(90deg, #1b2745 0%, #2a3860 55%, #374774 100%) !important;
+    border-bottom: 0 !important;
+    padding: 7px 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Konten top strip ikut rata dengan logo/menu (bukan terkunci 1200px). */
+.header-style-three .header-top-wrap-two > .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: var(--m-header-gutter) !important;
+    padding-right: var(--m-header-gutter) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. MENU BAR — full width, menempel, tanpa kartu melayang
+   -------------------------------------------------------------------------- */
+.header-style-three .menu-area {
+    position: relative;
+    background: #ffffff !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--m-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 8px 26px -24px rgba(20, 30, 55, 0.55) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Container menu dibuat full-bleed; hanya gutter kiri/kanan yang tersisa. */
+.header-style-three .menu-area > .container.custom-container-two,
+.header-style-three .menu-area.sticky-menu > .container.custom-container-two {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: var(--m-header-gutter) !important;
+    padding-right: var(--m-header-gutter) !important;
+}
+
+/* Kartu putih lama dihapus: menu-nav kini transparan & tanpa radius/bayangan. */
+.header-style-three .menu-nav {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: var(--m-header-height);
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+/* Logo */
+.header-style-three .menu-nav .logo {
+    flex: 0 0 auto;
+    margin-right: clamp(14px, 2.4vw, 34px);
+}
+
+.header-style-three .logo img,
+.header-style-three .menu-nav .logo a img {
+    max-height: 46px !important;
+}
+
+.header-style-three .menu-nav .logo a {
+    gap: 10px !important;
+    align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVIGASI UTAMA — rata kanan, underline gold menempel dasar bar
+   -------------------------------------------------------------------------- */
+.header-style-three .navbar-wrap {
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.header-style-three .navbar-wrap ul {
+    margin: 0 0 0 auto !important;
+    flex-wrap: nowrap;
+}
+
+.header-style-three .navbar-wrap > ul > li {
+    margin-right: 0 !important;
+}
+
+.header-style-three .navbar-wrap ul li a,
+.sticky-menu .navbar-wrap ul li a {
+    padding: 26px 15px !important;
+    border-radius: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    color: var(--m-navy) !important;
+}
+
+/* Underline gold penuh selebar item, menempel di dasar menu bar. */
+.header-style-three .navbar-wrap > ul > li > a::after {
+    left: 15px;
+    right: 15px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 0;
+    background: var(--m-gold);
+}
+
+/* Teks tetap navy saat hover (kontras aman); penanda hover = garis gold. */
+.header-style-three .main-menu .navigation > li:hover > a,
+.header-style-three .main-menu .navigation > li.current-menu-item > a,
+.header-style-three .main-menu .navigation > li.active > a,
+.sticky-menu .navbar-wrap > ul > li:hover > a {
+    color: var(--m-navy-900) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. AKSI HEADER — dipisah garis tipis, tetap bulat modern
+   -------------------------------------------------------------------------- */
+.header-style-three .header-action {
+    margin-left: 12px !important;
+    padding-left: 18px !important;
+    border-left: 1px solid var(--m-line);
+}
+
+.header-style-three .header-action > ul {
+    margin-left: 0 !important;
+    gap: 10px;
+    align-items: center;
+}
+
+.header-action > ul li {
+    margin-left: 0 !important;
+}
+
+.header-action .header-search a,
+.header-lang .dropdown-toggle,
+.offcanvas-menu .menu-tigger {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+.header-action .header-search a {
+    border-width: 2px !important;
+    font-size: 14px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. STICKY HEADER — tetap full width saat halaman di-scroll
+   -------------------------------------------------------------------------- */
+.menu-area.sticky-menu {
+    background: #ffffff !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--m-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 14px 30px -24px rgba(20, 30, 55, 0.6) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.menu-area.sticky-menu .menu-nav {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: 60px;
+}
+
+.menu-area.sticky-menu .navbar-wrap ul li a {
+    padding-top: 23px !important;
+    padding-bottom: 23px !important;
+}
+
+.menu-area.sticky-menu .logo img {
+    max-height: 40px !important;
+}
+
+.menu-area.sticky-menu .header-action {
+    padding-left: 18px !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+    .header-style-three .navbar-wrap ul li a,
+    .sticky-menu .navbar-wrap ul li a {
+        padding: 24px 11px !important;
+        font-size: 11.5px !important;
+    }
+
+    .header-style-three .navbar-wrap > ul > li > a::after {
+        left: 11px;
+        right: 11px;
+    }
+
+    .header-style-three .header-action {
+        padding-left: 14px !important;
+        margin-left: 8px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .header-style-three .menu-area {
+        padding: 0 !important;
+    }
+
+    .header-style-three .menu-nav {
+        min-height: 62px;
+        padding: 8px 0 !important;
+        flex-wrap: nowrap;
+    }
+
+    .header-style-three .logo img,
+    .header-style-three .menu-nav .logo a img {
+        max-height: 38px !important;
+    }
+
+    .header-style-three .header-action {
+        margin-left: auto !important;
+        margin-right: 10px !important;
+        padding-left: 0 !important;
+        border-left: 0;
+    }
+
+    .header-action .header-search a,
+    .header-lang .dropdown-toggle,
+    .offcanvas-menu .menu-tigger {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .header-style-three .menu-area .mobile-nav-toggler {
+        display: inline-flex !important;
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Sticky versi tablet tetap rapat dan full width */
+    .menu-area.sticky-menu .menu-nav {
+        min-height: 58px;
+        padding: 6px 0 !important;
+    }
+
+    .menu-area.sticky-menu .logo img {
+        max-height: 34px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .header-style-three .header-top-wrap-two > .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .header-style-three .menu-area > .container.custom-container-two,
+    .header-style-three .menu-area.sticky-menu > .container.custom-container-two {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .header-style-three .menu-nav {
+        min-height: 58px;
+        padding: 6px 0 !important;
+    }
+
+    .header-style-three .logo img,
+    .header-style-three .menu-nav .logo a img {
+        max-height: 34px !important;
+    }
+
+    /* Di bawah 768px .header-action memang disembunyikan oleh markup
+       (d-none d-md-block); tombol menu mobile tetap tampil di kanan. */
+    .header-style-three .menu-nav .logo {
+        margin-right: 10px;
+    }
+
+    .header-style-three .menu-area .mobile-nav-toggler {
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 9px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .header-style-three .menu-nav {
+        min-height: 54px;
+    }
+
+    .header-style-three .logo img,
+    .header-style-three .menu-nav .logo a img {
+        max-height: 30px !important;
+    }
+
+    .header-style-three .menu-area .mobile-nav-toggler {
+        width: 38px !important;
+        height: 38px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Fallback aman
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .header-style-three .navbar-wrap > ul > li > a::after {
+        transition: none !important;
+    }
+}
